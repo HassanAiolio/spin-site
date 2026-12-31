@@ -41,8 +41,21 @@
 <dialog id="apropos" aria-labelledby="titre-apropos">
   <h2 id="titre-apropos">À propos</h2>
   <p>L'objet en couleurs réelles suit les équations de la physique. Les silhouettes colorées sont les prédictions de trois réseaux de neurones. Ils connaissent seulement le départ et les inerties. Un réseau est perdu quand son erreur dépasse 10 %.</p>
-  <p>Les inerties sont simplifiées, pour rester proches de celles vues à l'entraînement. Avec « Inerties de la forme », elles sont calculées sur le modèle 3D et les réseaux décrochent vite. Les vitesses de rotation sont choisies pour la démonstration.</p>
+  <p>Les inerties sont simplifiées, pour rester proches de celles vues à l'entraînement. Les vitesses de rotation sont choisies pour la démonstration.</p>
   <p>Projet de deep learning d'El Hassan El Bahloul, CentraleSupélec, 2026. <a href="https://github.com/HassanAiolio/spin-satellite/blob/main/rapport/main.pdf">Lire le rapport</a>. Modèles 3D : <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a>, retravaillés dans Blender.</p>
+  <form method="dialog"><button autofocus>Fermer</button></form>
+</dialog>
+
+<dialog id="inerties" aria-labelledby="titre-inerties">
+  <h2 id="titre-inerties">Inerties de la forme</h2>
+  <p>L'inertie dit à quel point un objet résiste quand on veut le faire tourner autour d'un axe. Plus sa masse est loin de l'axe, plus l'inertie est grande. Un patineur qui écarte les bras tourne moins vite pour cette raison.</p>
+  <p>Un objet a trois inerties, une par axe. Ce sont elles qui décident s'il tourne droit ou s'il se retourne. Je les divise par la plus grande, donc l'axe 3 vaut toujours 1.</p>
+  <table>
+    <thead><tr><th scope="col" id="nom-objet"></th><th scope="col">Axe 1</th><th scope="col">Axe 2</th><th scope="col">Axe 3</th></tr></thead>
+    <tbody id="valeurs"></tbody>
+  </table>
+  <p>Case décochée, les inerties sont simplifiées : je les prends proches de celles que les réseaux ont vues à l'entraînement.</p>
+  <p>Case cochée, je les calcule à partir du modèle 3D. Je suppose que la masse est répartie sur la surface pour un satellite, et dans tout le volume pour un astéroïde. Les réseaux n'ont jamais vu ces valeurs, donc ils se perdent en quelques secondes.</p>
   <form method="dialog"><button autofocus>Fermer</button></form>
 </dialog>
 <script type="module" src="page.js"></script>

@@ -200,7 +200,13 @@ for (const o in OBJETS) { const b = document.createElement("button"); b.type = "
 {
   const b = document.createElement("label"); b.innerHTML = '<input type="checkbox" autocomplete="off">Inerties de la forme';
   b.firstChild.onchange = e => { etat.vraieForme = e.target.checked; choisir(etat.objet); };
-  $("objets").append(b);
+  const aide = document.createElement("button"); aide.type = "button"; aide.id = "expliquer"; aide.textContent = "?"; aide.setAttribute("aria-label", "Que sont les inerties de la forme ?");
+  aide.onclick = () => {
+    const o = OBJETS[etat.objet], ligne = (titre, I) => `<tr><th scope="row">${titre}</th>${[...I, 1].map(v => `<td>${fr(v, 2)}</td>`).join("")}</tr>`;
+    $("nom-objet").textContent = o.titre; $("valeurs").innerHTML = ligne("Simplifiées", o.zone) + ligne("De la forme", o.forme);
+    $("inerties").showModal();
+  };
+  const paire = document.createElement("span"); paire.append(b, aide); $("objets").append(paire);
 }
 for (const m in RESEAUX) {
   const b = document.createElement("button"); b.type = "button"; b.dataset.m = m; b.style.setProperty("--c", `var(--${RESEAUX[m].c})`); b.setAttribute("aria-pressed", true);

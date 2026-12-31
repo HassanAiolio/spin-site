@@ -28,7 +28,9 @@ button:hover { border-color: var(--doux); }
 :focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
 #objets { display: flex; gap: 6px; }
 #objets button[aria-pressed=true] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
-#objets label { display: flex; align-items: center; gap: 8px; margin-left: 12px; font-size: .9375rem; cursor: pointer; }
+#objets span { display: flex; align-items: center; gap: 8px; margin-left: 12px; }
+#expliquer { min-height: 28px; width: 28px; padding: 0; border-radius: 50%; }
+#objets label { display: flex; align-items: center; gap: 8px; font-size: .9375rem; cursor: pointer; }
 #objets input { width: 18px; height: 18px; margin: 0; accent-color: var(--jaune); }
 #ouvrir { padding: 0; border: 0; background: none; font-weight: 400; font-size: 1rem; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 #ouvrir:hover { color: var(--jaune); }
@@ -51,10 +53,15 @@ footer { bottom: clamp(14px, 3vh, 28px); }
 #secondes { min-width: 3.4em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 #vitesse { min-width: 52px; padding: 0; }
 
-dialog { max-width: 560px; width: calc(100% - 28px); background: var(--plan); color: var(--texte); border: 1px solid var(--trait); border-radius: 10px; padding: 24px 26px; }
+dialog { max-width: 560px; max-height: calc(100dvh - 28px); overflow: auto; width: calc(100% - 28px); background: var(--plan); color: var(--texte); border: 1px solid var(--trait); border-radius: 10px; padding: 24px 26px; }
 dialog::backdrop { background: rgb(5 7 13 / .7); }
 dialog h2 { margin: 0 0 10px; font-size: 1.375rem; }
 dialog p { margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 0; border-bottom: 1px solid var(--trait); font-weight: 400; }
+th:first-child { text-align: left; }
+thead th { color: var(--doux); }
+thead th:first-child { color: var(--texte); font-weight: 600; }
 
 @media (max-width: 1060px) {
   header { grid-template-columns: 1fr auto; }
