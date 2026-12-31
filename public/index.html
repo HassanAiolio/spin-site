@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIN : lancez un satellite, trois réseaux le suivent</title>
+<meta name="description" content="Tournez un satellite ou un astéroïde à la main, lancez-le, et regardez trois réseaux de neurones prédire sa rotation.">
+<meta property="og:title" content="SPIN : lancez un satellite, trois réseaux le suivent">
+<meta property="og:description" content="Tournez un satellite ou un astéroïde à la main, lancez-le, et regardez trois réseaux de neurones prédire sa rotation.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icone.svg">
+<link rel="preload" href="polices/inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="toile" tabindex="0" role="application" aria-label="Objet en 3D. Glissez ou utilisez les flèches du clavier pour le tourner."></canvas>
+
+<header>
+  <h1><img src="logo.png" width="122" height="68" alt="SPIN"></h1>
+  <div id="objets" role="group" aria-label="Objet"></div>
+  <nav>
+    <a href="https://youtu.be/A975HkF2dOA">Vidéo</a>
+    <a href="https://github.com/HassanAiolio/spin-satellite">Code</a>
+    <button type="button" id="ouvrir">À propos</button>
+  </nav>
+</header>
+
+<p id="aide" aria-live="polite"></p>
+
+<footer>
+  <div id="modeles" role="group" aria-label="Réseaux affichés"></div>
+  <div class="lecture">
+    <button type="button" id="lancer">Lancer</button>
+    <div class="piste"><input type="range" id="temps" min="0" max="100" step="0.05" value="0" aria-label="Instant affiché, en secondes"><div id="pertes"></div></div>
+    <output id="secondes">0 s</output>
+    <button type="button" id="vitesse" aria-label="Vitesse de lecture">×3</button>
+  </div>
+</footer>
+
+<dialog id="apropos" aria-labelledby="titre-apropos">
+  <h2 id="titre-apropos">À propos</h2>
+  <p>L'objet en couleurs réelles suit les équations de la physique. Les silhouettes colorées sont les prédictions de trois réseaux de neurones. Ils connaissent seulement le départ et les inerties. Un réseau est perdu quand son erreur dépasse 10 %.</p>
+  <p>Les inerties sont simplifiées, pour rester proches de celles vues à l'entraînement. Avec « Inerties de la forme », elles sont calculées sur le modèle 3D et les réseaux décrochent vite. Les vitesses de rotation sont choisies pour la démonstration.</p>
+  <p>Projet de deep learning d'El Hassan El Bahloul, CentraleSupélec, 2026. <a href="https://github.com/HassanAiolio/spin-satellite/blob/main/rapport/main.pdf">Lire le rapport</a>. Modèles 3D : <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a>, retravaillés dans Blender.</p>
+  <form method="dialog"><button autofocus>Fermer</button></form>
+</dialog>
+<script type="module" src="page.js"></script>
+</body>
+</html>

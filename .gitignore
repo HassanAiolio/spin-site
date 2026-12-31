@@ -1,0 +1,7 @@
+node_modules
+modeles_nasa
+.vercel
+__pycache__
+
+.vercel
+.env*

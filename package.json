@@ -1,0 +1,10 @@
+{
+  "name": "spin-site",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}
